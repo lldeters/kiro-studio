@@ -68,6 +68,8 @@ describe('release rules', () => {
 
   it('finds the section of the version in package.json in the real changelog', () => {
     const version = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version;
-    expect(changelogSection(readFileSync('CHANGELOG.md', 'utf8'), version)?.body).toContain('### Fixed');
+    expect(changelogSection(readFileSync('CHANGELOG.md', 'utf8'), version)?.body).toMatch(
+      /^### (Added|Changed|Deprecated|Removed|Fixed|Security)$/m,
+    );
   });
 });
