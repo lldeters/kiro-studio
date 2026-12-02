@@ -2,6 +2,20 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.4.1] - 2026-12-02
+
+Security updates of the development tooling. The extension itself is unchanged: neither package is part of the bundle
+or the `.vsix`.
+
+### Security
+
+- `cross-spawn` 7.1.2 (#11), used by ESLint and by the test coverage tooling:
+  [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) (critical), command injection on Windows when
+  a batch file is started.
+- `glob` 14.0.7 (#11), used by `@vscode/test-cli` and the test coverage tooling, pinned with `overrides` (now `^14.0.6`):
+  [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c) (moderate), `ignore` patterns had no limit on
+  brace expansion (denial of service).
+
 ## [0.4.0] - 2026-11-19
 
 For Kiro CLI 3. Since 3.0 (2026-11-03) the V3 engine is Kiro's default; Kiro Studio has always started it explicitly, so
