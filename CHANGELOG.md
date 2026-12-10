@@ -2,6 +2,22 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.4.2] - 2026-12-10
+
+Security updates. `dompurify` is part of the webview bundle, so this release changes the shipped extension; `minimatch`
+is development tooling only.
+
+### Security
+
+- `dompurify` 3.5.1 (#13), pulled in by `mermaid` for the diagrams in the chat:
+  [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j) (high) and
+  [GHSA-qm7q-q8h9-jg8q](https://github.com/advisories/GHSA-qm7q-q8h9-jg8q) (moderate), both in the `SAFE_FOR_TEMPLATES`
+  option. Kiro Studio does not set that option and runs mermaid with `securityLevel: 'strict'`.
+- `minimatch` 11.0.10 (#13), used by the build and test tooling, pinned with `overrides` (now `^11.0.8`):
+  [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) (high),
+  [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75) and
+  [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (moderate).
+
 ## [0.4.1] - 2026-12-02
 
 Security updates of the development tooling. The extension itself is unchanged: neither package is part of the bundle
