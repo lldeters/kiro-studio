@@ -2,6 +2,19 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.4.3] - 2026-12-17
+
+Security updates of the development tooling. The extension's code is unchanged: neither package is part of the bundle.
+The webview is now built with `vite` 8.3.7.
+
+### Security
+
+- `vite` 8.3.7 (#15), the bundler of the webview:
+  [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7) (critical), code execution through a Vite
+  dev server that is reachable over the network. Kiro Studio only runs `vite build` and starts no dev server.
+- `semver` 7.8.6 and 6.3.2 (#15), used by the build and test tooling:
+  [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) (moderate), a ReDoS when parsing ranges.
+
 ## [0.4.2] - 2026-12-10
 
 Security updates. `dompurify` is part of the webview bundle, so this release changes the shipped extension; `minimatch`
